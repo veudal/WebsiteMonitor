@@ -20,12 +20,7 @@ public class Notification {
     }
 
     public void deliver() {
-        if (channel == null) {
-            System.out.println(notificationId + " has no channel set, cannot deliver.");
-            this.status = "FAILED";
-            return;
-        }
-        if (!channel.isAvailable()) {
+        if (channel == null || !channel.isAvailable()) {
             System.out.println("Channel not available for " + notificationId);
             this.status = "FAILED";
             return;

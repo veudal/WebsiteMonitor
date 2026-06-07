@@ -11,13 +11,18 @@ void main() {
     sub2.subscribe("https://shop.example.com/");
     sub2.modify(new NotificationPreference("WEEKLY", "EMAIL"));
 
-
     firstUser.addSubscription(sub1);
     firstUser.addSubscription(sub2);
     firstUser.manageSubscriptions();
 
-    WebsiteMonitor monitor = new WebsiteMonitor(100);
+    WebsiteMonitor monitor = new WebsiteMonitor(100, new ContentSizeStrategy());
     monitor.addUser(firstUser);
+    monitor.scheduleChecks(2);
+
+    monitor.setComparisonStrategy(new HtmlContentStrategy());
+    monitor.scheduleChecks(2);
+
+    monitor.setComparisonStrategy(new TextContentStrategy());
     monitor.scheduleChecks(2);
 
     IO.println("\n\n");

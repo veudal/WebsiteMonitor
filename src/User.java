@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class User {
+public class User implements Observer {
 
     private String userId;
     private String email;
@@ -46,6 +46,12 @@ public class User {
             }
         }
         System.out.println("Subscription not found: " + subscriptionId);
+    }
+
+    @Override
+    public void update(Notification notification, Subscription subscription) {
+        notification.setChannel(channel);
+        notification.deliver();
     }
 
     public List<Subscription> getSubscriptions() {
